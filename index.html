@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CPAL — One Dallas, One Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script>
+  // Apply saved display + accessibility settings before first paint (no flash).
+  (function () {
+    try {
+      var d = document.documentElement;
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      d.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      if (localStorage.getItem("contrast") === "on") d.setAttribute("data-contrast", "on");
+      var ts = localStorage.getItem("textsize");
+      if (ts === "sm" || ts === "lg" || ts === "xl") d.setAttribute("data-textsize", ts);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ░░░ Settings: theme + accessibility ░░░ -->
+  <div class="settings">
+    <button class="settings-btn" id="settingsBtn" type="button"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPanel"
+            aria-label="Display and accessibility settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="4" y1="8" x2="20" y2="8" /><line x1="4" y1="16" x2="20" y2="16" />
+        </g>
+        <circle cx="10" cy="8" r="2.5" fill="currentColor" />
+        <circle cx="15" cy="16" r="2.5" fill="currentColor" />
+      </svg>
+    </button>
+
+    <div class="settings-panel" id="settingsPanel" role="dialog"
+         aria-label="Display and accessibility settings" hidden>
+      <div class="overline">Display &amp; Accessibility</div>
+
+      <div class="set-row">
+        <span class="set-label" id="themeLabel">Theme</span>
+        <div class="seg" role="group" aria-labelledby="themeLabel">
+          <button class="seg-btn" type="button" data-theme-choice="light">Light</button>
+          <button class="seg-btn" type="button" data-theme-choice="dark">Dark</button>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <span class="set-label" id="hcLabel">High contrast</span>
+        <button class="set-toggle" id="contrastToggle" type="button"
+                role="switch" aria-checked="false" aria-labelledby="hcLabel">Off</button>
+      </div>
+
+      <div class="set-row set-row-col">
+        <div class="set-row-head">
+          <span class="set-label" id="ltLabel">Text size</span>
+          <span class="set-size-out" id="textSizeOut" aria-live="polite">Default</span>
+        </div>
+        <div class="range-wrap">
+          <span class="range-end range-end-sm" aria-hidden="true">A</span>
+          <input class="text-range" id="textRange" type="range" min="0" max="3" step="1" value="1"
+                 aria-labelledby="ltLabel" aria-valuetext="Default" />
+          <span class="range-end range-end-lg" aria-hidden="true">A</span>
+        </div>
+      </div>
+
+      <p class="set-note">Bars are also marked <strong>Harder</strong> / <strong>Better</strong> in words, so meaning never depends on color alone.</p>
+
+      <button class="set-link" id="replayIntro" type="button">Show the intro again</button>
+    </div>
+  </div>
+
+  <!-- ░░░ First-visit explainer ░░░ -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true"
+       aria-labelledby="introTitle" hidden>
+    <div class="intro-card">
+      <div class="overline">How to read this</div>
+      <h2 class="meaning-title" id="introTitle">One city, one time</h2>
+      <p>
+        Every clock on the wall keeps the <strong>same minute</strong> &mdash; fourteen
+        neighborhoods and institutions of Dallas, all living the same twenty-four hours.
+      </p>
+      <p>
+        The hour is identical, but the odds are not. Switch to <strong>Same Time, Different
+        Odds</strong> to see how money, child poverty, rent, school, and health differ from
+        one place to the next. Click any clock to find that area on the map.
+      </p>
+      <div class="intro-actions">
+        <button class="intro-btn" id="introClose" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ Site header (CPAL) ░░░ -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-logo cpal-logo" href="https://childpovertyactionlab.org/" target="_blank" rel="noopener" aria-label="Child Poverty Action Lab home">
+        <img src="cpal-logo.svg" alt="Child Poverty Action Lab" />
+      </a>
+      <a class="site-home cpal-link" href="https://childpovertyactionlab.org/" target="_blank" rel="noopener">childpovertyactionlab.org &#8599;</a>
+    </div>
+  </header>
+
+  <main class="wall" id="main" tabindex="-1">
+    <header class="hero">
+      <div class="overline"><a class="cpal-link" href="https://childpovertyactionlab.org/" target="_blank" rel="noopener">CHILD POVERTY ACTION LAB</a> &middot; <a class="cpal-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dallas%2C%20Texas" target="_blank" rel="noopener">DALLAS, TEXAS</a></div>
+      <h1 class="hero-title">One City, One Time</h1>
+      <p class="hero-sub">
+        Fourteen neighborhoods of Dallas. Different circumstances, the same shared minute.
+      </p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab is-active" id="tab-clocks" role="tab" aria-selected="true" aria-controls="view-clocks" data-view="clocks">The Clock Wall</button>
+      <button class="tab" id="tab-data" role="tab" aria-selected="false" aria-controls="view-data" data-view="data">Same Time, Different Odds</button>
+    </nav>
+
+    <!-- ░░░ VIEW 1: CLOCK WALL ░░░ -->
+    <section id="view-clocks" class="view is-active" role="tabpanel" aria-labelledby="tab-clocks">
+    <div class="now-box">
+      <div class="overline">THE SHARED TIME</div>
+      <div class="hero-now" id="clockNow" aria-label="The current shared time">&nbsp;</div>
+    </div>
+
+    <div class="grid" id="grid" role="group" aria-label="The clock wall — every clock keeps the same shared time; select a clock to find that area on the map"><!-- clocks + sign injected by JS --></div>
+
+    <section class="meaning" aria-label="The meaning behind the clocks">
+      <div class="overline">WHAT THE CLOCKS MEAN</div>
+      <h2 class="meaning-title">Fourteen neighborhoods. One shared hour.</h2>
+
+      <p class="meaning-lead">
+        Each clock is a different part of Dallas &mdash; from Bachman Lake to South Oak
+        Cliff, from Red Bird to Vickery Meadow. They hang side by side and they all
+        keep the same time, because every one of these places lives inside the same
+        twenty-four hours.
+      </p>
+
+      <p>
+        That sameness is the point. The hour is identical, but the conditions are not.
+        A child in one neighborhood and a child in the next share the same minute on the
+        clock, yet they do not share the same odds. The distance between these places is
+        not measured in time &mdash; it is measured in opportunity. Income, housing,
+        schools, transit, and health are distributed unevenly across a single city that
+        runs on a single clock.
+      </p>
+
+      <div class="callout">
+        Same time, different odds. When a place stays Stuck, it is rarely because people
+        run out of hours &mdash; it is because Barriers stack up faster than anyone can
+        clear them.
+      </div>
+
+      <p>
+        Read the wall as a Mosaic rather than a list. The clocks insist that no
+        neighborhood is ahead of or behind another in time; they are simply living the
+        same day under different circumstances. <a class="cpal-link" href="https://childpovertyactionlab.org/" target="_blank" rel="noopener">CPAL</a>&rsquo;s work is to move resources
+        toward the places that need them most, turn Barriers into Bright Spots, and make
+        sure that sharing the same clock eventually means sharing the same chance.
+      </p>
+
+      <p class="meaning-close">
+        Fourteen clocks, one time. The goal is a Dallas where that shared time finally
+        adds up to a shared future for every child.
+      </p>
+    </section>
+    </section><!-- /view-clocks -->
+
+    <!-- ░░░ VIEW 2: SAME TIME, DIFFERENT ODDS ░░░ -->
+    <section id="view-data" class="view" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <div class="data-intro">
+        <div class="overline">SAME TIME, DIFFERENT ODDS</div>
+        <h2 class="meaning-title">The numbers behind the clocks</h2>
+        <p class="meaning-lead">
+          Every clock keeps the same minute &mdash; but the odds a child faces are not the
+          same from one neighborhood to the next. Below, the same places are measured five
+          ways: money, child poverty, rent, school, and health. Each bar is colored
+          <span style="color:var(--coral);font-weight:500;">coral</span> when an area has it
+          harder than the Dallas average, and <span class="word-teal">teal</span>
+          when it's doing better.
+        </p>
+        <p class="data-vintage">
+          U.S. Census Bureau, ACS 2020&ndash;2024 5-year estimates &middot; Last reviewed June 2026
+        </p>
+      </div>
+
+      <p class="subtabs-hint">Pick a topic &mdash; hover any tab to see what it means:</p>
+      <nav class="subtabs" id="subtabs" role="tablist" aria-label="Data categories"><!-- sub-tabs injected by JS --></nav>
+
+      <div class="chart-card">
+        <div class="cat-panel" id="catPanel"><!-- active category injected by JS --></div>
+      </div>
+
+      <div class="citywide-card">
+        <div class="overline">CITYWIDE INSTITUTIONS</div>
+        <p>
+          Four of the clocks &mdash; <strong>DART</strong>, <strong>Parkland</strong>,
+          <strong>Dallas City Hall</strong>, and <strong>DHA</strong> &mdash; are not
+          neighborhoods but city-wide institutions. They serve every area on this wall, so
+          they carry the Dallas-wide figures: a median household income of
+          <strong>$74,323</strong> and a child poverty rate of <strong>18.7%</strong>.
+        </p>
+      </div>
+
+      <footer class="data-notes">
+        <div class="overline">ABOUT THIS DATA</div>
+        <p>
+          Source: U.S. Census Bureau, American Community Survey (ACS) 2020&ndash;2024 5-year
+          estimates, via <a class="cpal-link" href="https://censusreporter.org/" target="_blank" rel="noopener">Census Reporter</a>
+          &mdash; income (table B19013), child poverty (B17001), rent burden (B25070, renters
+          paying 30%+ of income), adults without a high-school diploma (B15003), and the
+          uninsured rate (B27001). Figures are reported at the ZIP-code (ZCTA) level as a proxy
+          for each neighborhood; ZIP areas are larger than neighborhood cores and blend in
+          surrounding blocks.
+        </p>
+        <p class="data-flag">
+          &#9888; <strong>Jubilee Park</strong> uses ZIP 75223, which also covers affluent
+          Lakewood &mdash; so its averages look far better than the Jubilee Park pocket
+          itself. Read that bar with caution.
+        </p>
+      </footer>
+    </section><!-- /view-data -->
+
+  </main>
+
+  <!-- ░░░ Site footer (CPAL) ░░░ -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="footer-logo" href="https://childpovertyactionlab.org/" target="_blank" rel="noopener" aria-label="Child Poverty Action Lab home">
+        <img src="cpal-logo.svg" alt="Child Poverty Action Lab" />
+      </a>
+      <p class="footer-tagline">
+        Child Poverty Action Lab uses neighborhood-level data to drive resources toward
+        the children in Dallas who need them most.
+      </p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a class="cpal-link" href="https://childpovertyactionlab.org/" target="_blank" rel="noopener">childpovertyactionlab.org &#8599;</a>
+        <a class="cpal-link" href="#main">Back to top</a>
+      </nav>
+      <p class="footer-legal">
+        &copy; 2026 Child Poverty Action Lab &middot; Dallas, Texas<br />
+        Data: U.S. Census Bureau, American Community Survey (ACS) 2020&ndash;2024 5-year estimates.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="charts.js"></script>
+</body>
+</html>

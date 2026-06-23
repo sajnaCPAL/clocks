@@ -1,0 +1,6 @@
+# claude code (local harness config)
+.claude/
+
+# os
+.DS_Store
+Thumbs.db
